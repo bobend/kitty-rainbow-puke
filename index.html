@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kitty Rainbow Puke — Absurd Fotorealistisk 3D Feberdrøm</title>
+  <meta
+    name="description"
+    content="Absurd fotorealistisk 3D WebGL2 raymarching-demo med killinger der morpher, spiser deres egen hale og kaster regnbuer op i takt til glad elektronisk musik."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff5e7e'/%3E%3Cstop offset='50%25' stop-color='%23ffe45e'/%3E%3Cstop offset='100%25' stop-color='%2348cae4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="scene-canvas" aria-label="3D fotorealistisk demo af dansende, regnbue-brækkende killinger"></canvas>
+
+  <div id="hud">
+    <header class="hud-top">
+      <div class="brand-panel">
+        <div class="eq-meter" aria-hidden="true">
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+        </div>
+        <div>
+          <h1 class="brand-title">Kitty Rainbow Puke 3D</h1>
+          <div class="brand-sub">
+            <span id="active-form">Auto · Regnbue-Bræk Dans</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="btn-audio" class="glass-btn audio-btn" type="button">
+          <span aria-hidden="true">♫</span>
+          <span id="audio-label">Start Glad Musik</span>
+        </button>
+
+        <label class="volume-wrap" for="slider-volume">
+          <span>Lyd</span>
+          <input id="slider-volume" type="range" min="0" max="1" step="0.01" value="0.72" />
+        </label>
+
+        <button id="btn-quality" class="glass-btn" type="button">Kvalitet: Høj</button>
+        <button id="btn-hide-ui" class="glass-btn" type="button" title="Skjul UI (H)">Skjul UI</button>
+      </div>
+    </header>
+
+    <footer class="hud-bottom">
+      <div class="dock">
+        <div class="mode-strip" role="group" aria-label="Vælg morph-form">
+          <button id="mode-0" class="mode-pill is-active" data-mode="0" type="button">Auto Feberdrøm</button>
+          <button id="mode-1" class="mode-pill" data-mode="1" type="button">Regnbue-Bræk Dans</button>
+          <button id="mode-2" class="mode-pill" data-mode="2" type="button">Hale-Spiser Ouroboros</button>
+          <button id="mode-3" class="mode-pill" data-mode="3" type="button">Harmonika-Killing</button>
+          <button id="mode-4" class="mode-pill" data-mode="4" type="button">Kosmisk Ballon</button>
+          <button id="mode-5" class="mode-pill" data-mode="5" type="button">Smelte-Möbius</button>
+        </div>
+
+        <div class="divider" aria-hidden="true"></div>
+
+        <label class="fever-control" for="slider-fever">
+          <span>Feber-Vibrering</span>
+          <input id="slider-fever" type="range" min="0.25" max="1.5" step="0.01" value="1.05" />
+          <strong id="fever-readout">105%</strong>
+        </label>
+      </div>
+      <p class="hint-line">Træk for at dreje kameraet · Scroll for zoom · Dobbeltklik for nulstil · Mellemrum = Musik · H = Skjul UI</p>
+    </footer>
+  </div>
+
+  <button id="btn-show-ui" class="glass-btn" type="button" hidden>Vis UI</button>
+  <div id="error-banner" role="alert" hidden></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
